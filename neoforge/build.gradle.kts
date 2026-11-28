@@ -38,6 +38,7 @@ tasks.create<TaskPublishCurseForge>("publishCurseForge") {
     mainFile.changelogType = "markdown"
     mainFile.changelog = GMUtils.smallChangelog(project, Properties.GIT_REPO)
     mainFile.releaseType = Constants.RELEASE_TYPE_RELEASE
+    mainFile.addGameVersion("Client")
     mainFile.addJavaVersion("Java ${Versions.JAVA}")
     mainFile.addGameVersion(Versions.MINECRAFT)
     mainFile.addModLoader("NeoForge")

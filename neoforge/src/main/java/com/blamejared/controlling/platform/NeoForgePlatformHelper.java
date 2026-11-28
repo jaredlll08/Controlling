@@ -37,7 +37,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     
     @Override
     public void handleKeyPress(NewKeyBindsScreen screen, Options options, int key, int scancode, int mods) {
-        IPlatformHelper.super.handleKeyPress(screen, options, key, scancode, mods);
+        
         if(screen.selectedKey != null) {
             InputConstants.Key pressed = InputConstants.getKey(key, scancode);
             AccessKeyBindsScreenNeoForge access = (AccessKeyBindsScreenNeoForge) screen;

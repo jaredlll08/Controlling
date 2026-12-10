@@ -8,19 +8,20 @@ import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.FocusableTextWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
-import net.minecraft.util.ARGB;
+import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Objects;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
@@ -63,7 +64,7 @@ public class FreeKeysList extends CustomList {
         this.clearEntries();
         allEntries.clear();
         
-        addEntry(new HeaderEntry("Available Keys"));
+        addEntry(new HeaderEntry(ControllingConstants.COMPONENT_OPTIONS_AVAILABLE_KEYS, this.mc.font));
         AccessInputConstantsKey.controlling$getNAME_MAP()
                 .values()
                 .stream()
@@ -86,10 +87,15 @@ public class FreeKeysList extends CustomList {
     public class InputEntry extends Entry implements IInputEntry {
         
         private final InputConstants.Key input;
+        private final FocusableTextWidget inputText;
         
         public InputEntry(InputConstants.Key input) {
             
             this.input = input;
+            this.inputText = FocusableTextWidget.builder(Component.literal(this.input + " - " + input.getValue()), FreeKeysList.this.mc.font)
+                    .alwaysShowBorder(false)
+                    .backgroundFill(FocusableTextWidget.BackgroundFill.ON_FOCUS)
+                    .build();
         }
         
         public InputConstants.Key getInput() {
@@ -98,27 +104,26 @@ public class FreeKeysList extends CustomList {
         }
         
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int x, int y, boolean hovered, float partialTicks) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             
-            String str = this.input + " - " + input.getValue();
             int length = mc.font.width(input.getDisplayName().getString());
             
-            graphics.text(FreeKeysList.this.mc.font, str, this.getContentX(), this.getContentYMiddle() - 9 / 2, ARGB.opaque(16777215));
-            
+            inputText.setPosition(this.getContentX(), this.getContentYMiddle() - 9 / 2);
+            inputText.extractRenderState(graphics);
             graphics.tooltip(FreeKeysList.this.mc.font, List.of(ClientTooltipComponent.create(input.getDisplayName()
-                    .getVisualOrderText())), this.getContentX() + this.getContentWidth() - (length) - 10, this.getContentYMiddle() - 9 / 2 + mc.font.lineHeight, DefaultTooltipPositioner.INSTANCE, null, false);
+                    .getVisualOrderText())), this.getContentX() + this.getContentWidth() - (length) - 10, this.getContentYMiddle() - 9 / 2 + mc.font.lineHeight, DefaultTooltipPositioner.INSTANCE, null, 0);
         }
         
         @Override
         public List<? extends NarratableEntry> narratables() {
             
-            return ImmutableList.of();
+            return ImmutableList.of(inputText);
         }
         
         @Override
         public List<? extends GuiEventListener> children() {
             
-            return ImmutableList.of();
+            return ImmutableList.of(inputText);
         }
         
         @Override
@@ -130,31 +135,34 @@ public class FreeKeysList extends CustomList {
     
     public class HeaderEntry extends Entry {
         
-        private final String text;
+        private final FocusableTextWidget text;
         
-        public HeaderEntry(String text) {
+        public HeaderEntry(Component component, Font font) {
             
-            this.text = text;
+            this.text = FocusableTextWidget.builder(component, font)
+                    .alwaysShowBorder(false)
+                    .backgroundFill(FocusableTextWidget.BackgroundFill.ON_FOCUS)
+                    .build();
         }
         
-        @Override
         public List<? extends NarratableEntry> narratables() {
             
-            return ImmutableList.of();
+            return List.of(this.text);
         }
         
         @Override
         public List<? extends GuiEventListener> children() {
             
-            return ImmutableList.of();
+            return List.of(this.text);
         }
         
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float partialTicks) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             
-            graphics.centeredText(mc.font, ControllingConstants.COMPONENT_OPTIONS_AVAILABLE_KEYS, (Objects.requireNonNull(mc.gui.screen()).width / 2 - this.text.length() / 2), (mouseY + height - 9 - 1), 16777215);
-            
+            this.text.setPosition(FreeKeysList.this.width / 2 - this.text.getWidth() / 2, this.getContentBottom() - 9 - 1);
+            this.text.extractRenderState(graphics);
         }
+        
         
         @Override
         public void refreshEntry() {

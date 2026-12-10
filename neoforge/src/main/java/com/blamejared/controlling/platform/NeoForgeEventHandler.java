@@ -39,9 +39,9 @@ public class NeoForgeEventHandler implements IEventHelper {
     }
     
     @Override
-    public Either<IKeyEntryRenderEvent, Unit> fireKeyEntryRenderEvent(IKeyEntry entry, GuiGraphicsExtractor graphics, int x, int y, int rowLeft, int rowWidth, boolean hovered, float partialTicks) {
+    public Either<IKeyEntryRenderEvent, Unit> fireKeyEntryRenderEvent(IKeyEntry entry, GuiGraphicsExtractor graphics, int x, int y, int rowLeft, int rowWidth, boolean hovered) {
         
-        return Either.left(NeoForge.EVENT_BUS.post(new KeyEntryRenderEvent(entry, graphics, x, y, rowLeft, rowWidth, hovered, partialTicks)));
+        return Either.left(NeoForge.EVENT_BUS.post(new KeyEntryRenderEvent(entry, graphics, x, y, rowLeft, rowWidth, hovered)));
     }
     
 }

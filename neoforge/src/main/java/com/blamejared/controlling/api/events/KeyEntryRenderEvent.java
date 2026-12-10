@@ -5,7 +5,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.neoforged.bus.api.Event;
 
 /**
- * RenderKeyEntryEvent is called at the top of {@link IKeyEntry#extractContent(GuiGraphicsExtractor, int, int, boolean, float)}}
+ * RenderKeyEntryEvent is called at the top of {@link IKeyEntry#extractContent(GuiGraphicsExtractor, boolean)}}
  * is called, allowing mods to render additional info.
  */
 public class KeyEntryRenderEvent extends Event implements IKeyEntryRenderEvent {
@@ -18,9 +18,8 @@ public class KeyEntryRenderEvent extends Event implements IKeyEntryRenderEvent {
     private final int rowLeft;
     private final int rowWidth;
     private final boolean hovered;
-    private final float partialTicks;
     
-    public KeyEntryRenderEvent(IKeyEntry entry, GuiGraphicsExtractor graphics, int x, int y, int rowLeft, int rowWidth, boolean hovered, float partialTicks) {
+    public KeyEntryRenderEvent(IKeyEntry entry, GuiGraphicsExtractor graphics, int x, int y, int rowLeft, int rowWidth, boolean hovered) {
         
         this.entry = entry;
         this.extractor = graphics;
@@ -29,7 +28,6 @@ public class KeyEntryRenderEvent extends Event implements IKeyEntryRenderEvent {
         this.rowLeft = rowLeft;
         this.rowWidth = rowWidth;
         this.hovered = hovered;
-        this.partialTicks = partialTicks;
     }
     
     public IKeyEntry entry() {
@@ -65,11 +63,6 @@ public class KeyEntryRenderEvent extends Event implements IKeyEntryRenderEvent {
     public boolean hovered() {
         
         return hovered;
-    }
-    
-    public float partialTicks() {
-        
-        return partialTicks;
     }
     
 }

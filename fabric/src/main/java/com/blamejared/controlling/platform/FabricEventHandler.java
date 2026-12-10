@@ -55,11 +55,11 @@ public class FabricEventHandler implements IEventHelper {
     }
     
     @Override
-    public Either<IKeyEntryRenderEvent, Unit> fireKeyEntryRenderEvent(IKeyEntry entry, GuiGraphicsExtractor graphics, int x, int y, int rowLeft, int rowWidth, boolean hovered, float partialTicks) {
+    public Either<IKeyEntryRenderEvent, Unit> fireKeyEntryRenderEvent(IKeyEntry entry, GuiGraphicsExtractor graphics, int x, int y, int rowLeft, int rowWidth, boolean hovered) {
         
         if(FabricHelper.isFabricLoaded()) {
             return Either.right(ControllingEvents.KEY_ENTRY_RENDER_EVENT.invoker()
-                    .handle(new KeyEntryRenderEvent(entry, graphics, x, y, rowLeft, rowWidth, hovered, partialTicks)));
+                    .handle(new KeyEntryRenderEvent(entry, graphics, x, y, rowLeft, rowWidth, hovered)));
         }
         return Either.right(Unit.INSTANCE);
     }

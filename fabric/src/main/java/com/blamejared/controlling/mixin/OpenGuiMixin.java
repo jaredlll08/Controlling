@@ -17,12 +17,12 @@ public class OpenGuiMixin {
     @Shadow
     private Screen screen;
     
-    @ModifyVariable(method = "setScreen", at = @At("HEAD"), argsOnly = true, name = "screen")
-    private Screen upgradeControlScreen(@Nullable Screen screen) {
+    @ModifyVariable(method = "setScreen", at = @At("HEAD"), argsOnly = true, name = "newScreen")
+    private Screen upgradeControlScreen(@Nullable Screen newScreen) {
         // Swap the control options screen with our own instance whenever something tries to open one
-        if(screen != null && KeyBindsScreen.class.equals(screen.getClass())) {
+        if(newScreen != null && KeyBindsScreen.class.equals(newScreen.getClass())) {
             return new NewKeyBindsScreen(this.screen, Minecraft.getInstance().options);
         }
-        return screen;
+        return newScreen;
     }
 }

@@ -101,10 +101,10 @@ public class NewKeyBindsList extends CustomList {
         }
         
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float partialTicks) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             
             this.categoryName.setPosition(NewKeyBindsList.this.width / 2 - this.categoryName.getWidth() / 2, this.getContentBottom() - 9 - 1);
-            this.categoryName.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+            this.categoryName.extractRenderState(graphics);
         }
         
         public List<? extends NarratableEntry> narratables() {
@@ -177,17 +177,17 @@ public class NewKeyBindsList extends CustomList {
         }
         
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float partialTicks) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             
-            Services.EVENT.fireKeyEntryRenderEvent(this, graphics, this.getContentX(), this.getContentY(), getRowLeft(), getRowWidth(), hovered, partialTicks);
+            Services.EVENT.fireKeyEntryRenderEvent(this, graphics, this.getContentX(), this.getContentY(), getRowLeft(), getRowWidth(), hovered);
             
             int resetKeyX = NewKeyBindsList.this.scrollBarX() - this.btnResetKeyBinding.getWidth() - 10;
             int top = this.getContentY() - 2;
             this.btnResetKeyBinding.setPosition(resetKeyX, top);
-            this.btnResetKeyBinding.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+            this.btnResetKeyBinding.extractRenderState(graphics);
             
             this.btnChangeKeyBinding.setPosition(resetKeyX - 5 - this.btnChangeKeyBinding.getWidth(), top);
-            this.btnChangeKeyBinding.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+            this.btnChangeKeyBinding.extractRenderState(graphics);
             graphics.text(NewKeyBindsList.this.mc.font, this.name, this.getContentX(), this.getContentYMiddle() - 9 / 2, -1);
             
             if(this.hasCollision) {

@@ -19,6 +19,4 @@ public interface IKeyEntryRenderEvent {
     
     boolean hovered();
     
-    float partialTicks();
-    
 }

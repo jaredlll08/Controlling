@@ -9,6 +9,7 @@ import com.blamejared.controlling.mixin.AccessKeyBindsScreen;
 import com.blamejared.controlling.platform.Services;
 import com.blamejared.searchables.api.autcomplete.AutoCompletingEditBox;
 import com.google.common.base.Suppliers;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
@@ -25,7 +26,6 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.sdl.SDLScancode;
 
 import java.util.List;
 import java.util.Objects;
@@ -139,10 +139,10 @@ public class NewKeyBindsScreen extends KeyBindsScreen {
     }
     
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
-        this.search.autoComplete().extractRenderState(graphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(graphics);
+        this.search.autoComplete().extractRenderState(graphics);
     }
     
     public Button resetButton() {
@@ -217,7 +217,7 @@ public class NewKeyBindsScreen extends KeyBindsScreen {
     public boolean keyPressed(KeyEvent event) {
         
         if(!search.isFocused() && this.selectedKey == null) {
-            if(event.hasControlDown() && event.key() == SDLScancode.SDL_SCANCODE_F) {
+            if(event.hasControlDown() && event.key() == InputConstants.KEY_F) {
                 search.setFocused(true);
                 return true;
             }

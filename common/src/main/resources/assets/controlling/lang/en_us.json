@@ -10,5 +10,10 @@
   "options.sortKeyAZ": "Key A->Z",
   "options.sortKeyZA": "Key Z->A",
   "options.toggleFree": "Toggle Free",
-  "options.confirmReset": "Confirm?"
+  "options.confirmReset": "Confirm?",
+  "options.conflictResolution": "Conflict Resolution",
+  "options.conflictResolution.description": "Select a binding to rebind it, or use Reset to restore its default. Press Esc while rebinding to unbind.",
+  "options.conflictResolution.group": "Conflicting key: %s (%s bindings)",
+  "options.conflictResolution.empty": "No conflicting key bindings",
+  "options.conflictResolution.emptyHint": "All bound keys are conflict-free."
 }

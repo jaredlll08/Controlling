@@ -1,6 +1,7 @@
 package com.blamejared.controlling.client;
 
 import com.blamejared.controlling.ControllingConstants;
+import com.blamejared.controlling.api.KeyConflicts;
 import com.blamejared.controlling.api.entries.ICategoryEntry;
 import com.blamejared.controlling.api.entries.IKeyEntry;
 import com.blamejared.controlling.api.events.IKeyEntryListenersEvent;
@@ -42,7 +43,7 @@ public class NewKeyBindsList extends CustomList {
         
         super(keyBindsScreen, minecraft);
         this.height -= 52;
-        this.setY(48);
+        this.setY(NewKeyBindsScreen.HEADER_HEIGHT);
         this.controlsScreen = keyBindsScreen;
         this.mc = minecraft;
         this.clearEntries();
@@ -83,7 +84,7 @@ public class NewKeyBindsList extends CustomList {
     @Override
     public int getBottom() {
         
-        return this.controlsScreen.height - 56;
+        return this.controlsScreen.height - NewKeyBindsScreen.FOOTER_HEIGHT;
     }
     
     public class CategoryEntry extends Entry implements ICategoryEntry {
@@ -259,21 +260,14 @@ public class NewKeyBindsList extends CustomList {
             
             this.btnChangeKeyBinding.setMessage(this.key.getTranslatedKeyMessage());
             this.btnResetKeyBinding.active = !this.key.isDefault();
-            this.hasCollision = false;
+            List<KeyMapping> conflicts = KeyConflicts.conflictsFor(this.key, NewKeyBindsList.this.minecraft.options.keyMappings);
+            this.hasCollision = !conflicts.isEmpty();
             MutableComponent duplicates = Component.empty();
-            if(!this.key.isUnbound()) {
-                KeyMapping[] mappings = NewKeyBindsList.this.minecraft.options.keyMappings;
-                
-                for(KeyMapping mapping : mappings) {
-                    if(mapping != this.key && this.key.same(mapping) || Services.PLATFORM.hasConflictingModifier(key, mapping)) {
-                        if(this.hasCollision) {
-                            duplicates.append(", ");
-                        }
-                        
-                        this.hasCollision = true;
-                        duplicates.append(Services.PLATFORM.getKeyName(mapping));
-                    }
+            for(int i = 0; i < conflicts.size(); i++) {
+                if(i > 0) {
+                    duplicates.append(", ");
                 }
+                duplicates.append(Services.PLATFORM.getKeyName(conflicts.get(i)));
             }
             MutableComponent tooltip = categoryName.copy();
             if(this.hasCollision) {

@@ -1,25 +1,13 @@
 package com.blamejared.controlling.api;
 
 import com.blamejared.controlling.api.entries.IKeyEntry;
-import com.blamejared.controlling.mixin.AccessKeyMapping;
-import net.minecraft.client.*;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.options.controls.KeyBindsList;
 
 import java.util.function.Predicate;
 
 public enum DisplayMode {
-    ALL(_ -> true), NONE(keyEntry -> keyEntry.getKey().isUnbound()), CONFLICTING(keyEntry -> {
-        
-        for(KeyMapping key : Minecraft.getInstance().options.keyMappings) {
-            if(!key.getName().equals(keyEntry.getKey().getName()) && !key.isUnbound()) {
-                if(((AccessKeyMapping) key).controlling$getKey()
-                        .getValue() == ((AccessKeyMapping) keyEntry.getKey()).controlling$getKey().getValue()) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    });
+    ALL(_ -> true), NONE(keyEntry -> keyEntry.getKey().isUnbound()), CONFLICTING(keyEntry -> KeyConflicts.hasConflict(keyEntry.getKey(), Minecraft.getInstance().options.keyMappings));
     
     
     private final Predicate<IKeyEntry> predicate;

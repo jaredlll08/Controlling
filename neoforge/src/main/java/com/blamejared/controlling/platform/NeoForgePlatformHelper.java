@@ -1,10 +1,11 @@
 package com.blamejared.controlling.platform;
 
-import com.blamejared.controlling.client.NewKeyBindsScreen;
+import com.blamejared.controlling.mixin.AccessKeyBindsScreen;
 import com.blamejared.controlling.mixin.AccessKeyBindsScreenNeoForge;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Options;
+import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
@@ -39,7 +40,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     }
     
     @Override
-    public void handleKeyPress(NewKeyBindsScreen screen, Options options, KeyEvent event) {
+    public void handleKeyPress(KeyBindsScreen screen, Options options, KeyEvent event) {
         
         if(screen.selectedKey != null) {
             InputConstants.Key pressed = InputConstants.getKey(event);
@@ -55,7 +56,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     }
     
     @Override
-    public boolean handleKeyReleased(NewKeyBindsScreen screen, Options options, KeyEvent event) {
+    public boolean handleKeyReleased(KeyBindsScreen screen, Options options, KeyEvent event) {
         
         AccessKeyBindsScreenNeoForge access = (AccessKeyBindsScreenNeoForge) screen;
         if(screen.selectedKey == null) {
@@ -91,7 +92,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
         }
         screen.selectedKey = null;
         screen.lastKeySelection = Util.getMillis();
-        screen.getKeyBindsList().resetMappingAndUpdateButtons();
+        ((AccessKeyBindsScreen) screen).controlling$getKeyBindsList().resetMappingAndUpdateButtons();
         return true;
     }
     

@@ -37,7 +37,7 @@ public class FreeKeysList extends CustomList {
         
         super(keyBindsScreen, mcIn);
         this.height -= 52;
-        this.setY(48);
+        this.setY(NewKeyBindsScreen.HEADER_HEIGHT);
         this.keyBindsScreen = keyBindsScreen;
         this.mc = mcIn;
         this.clearEntries();
@@ -50,7 +50,7 @@ public class FreeKeysList extends CustomList {
     @Override
     public int getBottom() {
         
-        return this.keyBindsScreen.height - 56;
+        return this.keyBindsScreen.height - NewKeyBindsScreen.FOOTER_HEIGHT;
     }
     
     @Override

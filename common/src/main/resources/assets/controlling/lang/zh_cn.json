@@ -11,5 +11,10 @@
   "options.sortKeyAZ": "键位 A->Z",
   "options.sortKeyZA": "键位 Z->A",
   "options.toggleFree": "自由切换",
-  "options.confirmReset": "确定？"
+  "options.confirmReset": "确定？",
+  "options.conflictResolution": "冲突解决",
+  "options.conflictResolution.description": "选择一个绑定即可重新绑定，或点击“重置”恢复默认。重新绑定时按 Esc 可解除绑定。",
+  "options.conflictResolution.group": "冲突按键：%s（%s 个绑定）",
+  "options.conflictResolution.empty": "没有冲突的按键绑定",
+  "options.conflictResolution.emptyHint": "所有已绑定的按键均无冲突。"
 }

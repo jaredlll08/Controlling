@@ -22,6 +22,10 @@ public class ControllingConstants {
     public static final MutableComponent COMPONENT_OPTIONS_SORT = Component.translatable("options.sort");
     public static final MutableComponent COMPONENT_OPTIONS_TOGGLE_FREE = Component.translatable("options.toggleFree");
     public static final MutableComponent COMPONENT_OPTIONS_AVAILABLE_KEYS = Component.translatable("options.availableKeys");
+    public static final MutableComponent COMPONENT_OPTIONS_CONFLICT_RESOLUTION = Component.translatable("options.conflictResolution");
+    public static final MutableComponent COMPONENT_OPTIONS_CONFLICT_RESOLUTION_DESCRIPTION = Component.translatable("options.conflictResolution.description");
+    public static final MutableComponent COMPONENT_OPTIONS_CONFLICT_RESOLUTION_EMPTY = Component.translatable("options.conflictResolution.empty");
+    public static final MutableComponent COMPONENT_OPTIONS_CONFLICT_RESOLUTION_EMPTY_HINT = Component.translatable("options.conflictResolution.emptyHint");
     
     
     public static final SearchableType<KeyBindsList.Entry> SEARCHABLE_KEYBINDINGS = new SearchableType.Builder<KeyBindsList.Entry>()

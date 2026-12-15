@@ -1,10 +1,11 @@
 package com.blamejared.controlling.platform;
 
-import com.blamejared.controlling.client.NewKeyBindsScreen;
+import com.blamejared.controlling.mixin.AccessKeyBindsScreen;
 import com.blamejared.controlling.mixin.AccessKeyMapping;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Options;
+import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
@@ -36,7 +37,7 @@ public interface IPlatformHelper {
         return Component.translatable(mapping.getName());
     }
     
-    default void handleKeyPress(NewKeyBindsScreen screen, Options options, KeyEvent event) {
+    default void handleKeyPress(KeyBindsScreen screen, Options options, KeyEvent event) {
         
         if(screen.selectedKey != null) {
             if(event.isEscape()) {
@@ -48,11 +49,11 @@ public interface IPlatformHelper {
                 screen.selectedKey = null;
             }
             screen.lastKeySelection = Util.getMillis();
-            screen.getKeyBindsList().resetMappingAndUpdateButtons();
+            ((AccessKeyBindsScreen) screen).controlling$getKeyBindsList().resetMappingAndUpdateButtons();
         }
     }
     
-    default boolean handleKeyReleased(NewKeyBindsScreen screen, Options options, KeyEvent event) {
+    default boolean handleKeyReleased(KeyBindsScreen screen, Options options, KeyEvent event) {
         
         return false;
     }

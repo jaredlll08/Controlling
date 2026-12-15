@@ -1,6 +1,7 @@
 package com.blamejared.controlling.events;
 
 import com.blamejared.controlling.ControllingCommon;
+import com.blamejared.controlling.client.ConflictResolutionScreen;
 import com.blamejared.controlling.client.NewKeyBindsScreen;
 import com.blamejared.controlling.mixin.AccessOptionsSubScreen;
 import net.minecraft.client.Minecraft;
@@ -14,7 +15,9 @@ public class ClientEventHandler {
     public void openScreen(ScreenEvent.Opening event) {
         
         try {
-            if(event.getScreen() instanceof KeyBindsScreen gui && !(event.getScreen() instanceof NewKeyBindsScreen)) {
+            if(event.getScreen() instanceof KeyBindsScreen gui
+                    && !(event.getScreen() instanceof NewKeyBindsScreen)
+                    && !(event.getScreen() instanceof ConflictResolutionScreen)) {
                 event.setNewScreen(new NewKeyBindsScreen(((AccessOptionsSubScreen) gui).controlling$getLastScreen(), Minecraft.getInstance().options));
             }
         } catch(Exception e) {

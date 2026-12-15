@@ -35,6 +35,12 @@ import java.util.function.Supplier;
 
 public class NewKeyBindsScreen extends KeyBindsScreen {
     
+    public static final int HEADER_HEIGHT = 48;
+    public static final int FOOTER_HEIGHT = 76;
+    private static final int CONTENT_WIDTH = 340;
+    private static final int FOOTER_SPACING = 4;
+    private static final int FOOTER_BUTTON_WIDTH = (CONTENT_WIDTH - FOOTER_SPACING * 2) / 3;
+
     private AutoCompletingEditBox<KeyBindsList.Entry> search;
     private DisplayMode displayMode;
     private SortOrder sortOrder = SortOrder.NONE;
@@ -49,8 +55,8 @@ public class NewKeyBindsScreen extends KeyBindsScreen {
     public NewKeyBindsScreen(Screen lastScreen, Options options) {
         
         super(lastScreen, options);
-        this.layout.setHeaderHeight(48);
-        this.layout.setFooterHeight(56);
+        this.layout.setHeaderHeight(HEADER_HEIGHT);
+        this.layout.setFooterHeight(FOOTER_HEIGHT);
     }
     
     @Override
@@ -63,7 +69,7 @@ public class NewKeyBindsScreen extends KeyBindsScreen {
     @Override
     protected void addTitle() {
         
-        int searchX = 340; // default net.minecraft.client.gui.screens.options.controls.KeyBindsList.getRowWidth
+        int searchX = CONTENT_WIDTH; // default net.minecraft.client.gui.screens.options.controls.KeyBindsList.getRowWidth
         int centerX = this.width / 2;
         Supplier<List<KeyBindsList.Entry>> listSupplier = () -> getCustomList().getAllEntries();
         this.search = new AutoCompletingEditBox<>(font, centerX - searchX / 2, 20, searchX, Button.DEFAULT_HEIGHT, search, Component.translatable("selectWorld.search"), ControllingConstants.SEARCHABLE_KEYBINDINGS, listSupplier);
@@ -91,8 +97,13 @@ public class NewKeyBindsScreen extends KeyBindsScreen {
     @Override
     protected void addFooter() {
         
-        int btnWidth = Button.DEFAULT_WIDTH / 2 - 1;
+        int btnWidth = FOOTER_BUTTON_WIDTH;
+        Button conflictResolutionButton = Button.builder(ControllingConstants.COMPONENT_OPTIONS_CONFLICT_RESOLUTION,
+                        PRESS_CONFLICT_RESOLUTION)
+                .size(btnWidth * 3 + FOOTER_SPACING * 2, Button.DEFAULT_HEIGHT)
+                .build();
         this.resetButton(Button.builder(confirmingReset.currentDisplay(), PRESS_RESET)
+                .size(btnWidth, Button.DEFAULT_HEIGHT)
                 .build());
         resetButton().active = canReset();
         
@@ -112,23 +123,19 @@ public class NewKeyBindsScreen extends KeyBindsScreen {
                 .size(btnWidth, Button.DEFAULT_HEIGHT)
                 .build();
         
-        
         GridLayout grid = this.layout.addToFooter(new GridLayout());
-        grid.rowSpacing(4);
-        grid.columnSpacing(8);
-        GridLayout.RowHelper rowHelper = grid.createRowHelper(2);
-        LinearLayout topLeft = rowHelper.addChild(LinearLayout.horizontal());
-        topLeft.spacing(4);
-        topLeft.addChild(toggleFreeButton);
-        topLeft.addChild(this.buttonSort);
-        
-        LinearLayout topRight = rowHelper.addChild(LinearLayout.horizontal());
-        topRight.spacing(4);
-        topRight.addChild(this.buttonNone);
-        topRight.addChild(this.buttonConflicting);
-        
+        grid.rowSpacing(FOOTER_SPACING);
+        grid.columnSpacing(FOOTER_SPACING);
+        GridLayout.RowHelper rowHelper = grid.createRowHelper(3);
+        rowHelper.addChild(conflictResolutionButton, 3);
+        rowHelper.addChild(toggleFreeButton);
+        rowHelper.addChild(this.buttonSort);
+        rowHelper.addChild(this.buttonNone);
+        rowHelper.addChild(this.buttonConflicting);
         rowHelper.addChild(resetButton());
-        rowHelper.addChild(Button.builder(CommonComponents.GUI_DONE, _ -> this.onClose()).build());
+        rowHelper.addChild(Button.builder(CommonComponents.GUI_DONE, _ -> this.onClose())
+                .size(btnWidth, Button.DEFAULT_HEIGHT)
+                .build());
     }
     
     @Override
@@ -329,6 +336,11 @@ public class NewKeyBindsScreen extends KeyBindsScreen {
         filterKeys();
     };
     
+    private final Button.OnPress PRESS_CONFLICT_RESOLUTION = _ -> {
+        Minecraft minecraft = Objects.requireNonNull(this.minecraft);
+        minecraft.gui.setScreen(new ConflictResolutionScreen(this, this.options));
+    };
+
     private final Button.OnPress PRESS_FREE = _ -> {
         removeWidget(getKeyBindsList());
         if(showFree) {
